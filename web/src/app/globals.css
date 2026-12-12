@@ -1,0 +1,187 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-heading: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-status-pass: var(--status-pass);
+  --color-status-pass-surface: var(--status-pass-surface);
+  --color-status-pass-border: var(--status-pass-border);
+  --color-status-fail: var(--status-fail);
+  --color-status-fail-surface: var(--status-fail-surface);
+  --color-status-fail-border: var(--status-fail-border);
+  --color-status-review: var(--status-review);
+  --color-status-review-surface: var(--status-review-surface);
+  --color-status-review-border: var(--status-review-border);
+  --color-status-exempt: var(--status-exempt);
+  --color-status-exempt-surface: var(--status-exempt-surface);
+  --color-status-exempt-border: var(--status-exempt-border);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  /* Core 5-Color Panoptes Palette */
+  --palette-coral: #fe5f55;
+  --palette-caramel: #f0b67f;
+  --palette-sand: #d6d1b1;
+  --palette-tea: #c7efcf;
+  --palette-beige: #eef5db;
+
+  /* Semantic Light Surface & Ink Tokens (Unified #D9FFF5 Background) */
+  --background: #D9FFF5;
+  --foreground: #1e201b;
+  --card: #D9FFF5;
+  --card-foreground: #1e201b;
+  --popover: #D9FFF5;
+  --popover-foreground: #1e201b;
+
+  /* Primary: Vibrant Coral (#fe5f55) paired with dark ink for >= 4.9:1 contrast */
+  --primary: #fe5f55;
+  --primary-foreground: #1f1413;
+
+  /* Secondary & Accent: Light Caramel (#f0b67f) paired with deep umber ink */
+  --secondary: #f0b67f;
+  --secondary-foreground: #26180a;
+  --accent: #f0b67f;
+  --accent-foreground: #26180a;
+
+  /* Muted & Borders: Black (#000000) borders with #D9FFF5 surfaces */
+  --muted: #D9FFF5;
+  --muted-foreground: #464434;
+  --border: #000000;
+  --input: #000000;
+  --ring: #fe5f55;
+
+  /* Destructive text/actions derived from Vibrant Coral for crisp legibility */
+  --destructive: #9c221b;
+  --radius: 0.5rem;
+
+  /* Panoptes Compliance Status Tokens (text, icons, borders on #D9FFF5) */
+  --status-pass: #154d27;
+  --status-pass-surface: #D9FFF5;
+  --status-pass-border: #4ea568;
+
+  --status-fail: #9c221b;
+  --status-fail-surface: #D9FFF5;
+  --status-fail-border: #fe5f55;
+
+  --status-review: #5c3207;
+  --status-review-surface: #D9FFF5;
+  --status-review-border: #c58447;
+
+  --status-exempt: #363425;
+  --status-exempt-surface: #D9FFF5;
+  --status-exempt-border: #a59d76;
+
+  /* Sidebar: Unified #D9FFF5 surface with Black border & Vibrant Coral accent */
+  --sidebar: #D9FFF5;
+  --sidebar-foreground: #1e201b;
+  --sidebar-primary: #fe5f55;
+  --sidebar-primary-foreground: #1f1413;
+  --sidebar-accent: #D9FFF5;
+  --sidebar-accent-foreground: #1e201b;
+  --sidebar-border: #000000;
+  --sidebar-ring: #fe5f55;
+}
+
+.dark {
+  --background: #1a1c17;
+  --foreground: #eef5db;
+  --card: #22241d;
+  --card-foreground: #eef5db;
+  --popover: #262820;
+  --popover-foreground: #eef5db;
+
+  --primary: #fe5f55;
+  --primary-foreground: #1f1413;
+  --secondary: #f0b67f;
+  --secondary-foreground: #26180a;
+  --accent: #3a3426;
+  --accent-foreground: #f0b67f;
+
+  --muted: #2d2f25;
+  --muted-foreground: #d6d1b1;
+  --border: #3c3d30;
+  --input: #484939;
+  --ring: #fe5f55;
+  --destructive: #fe7f77;
+
+  --status-pass: #c7efcf;
+  --status-pass-surface: #1e3b27;
+  --status-pass-border: #4d8a5c;
+
+  --status-fail: #ffb4ae;
+  --status-fail-surface: #471d1a;
+  --status-fail-border: #fe5f55;
+
+  --status-review: #f0b67f;
+  --status-review-surface: #3f2b16;
+  --status-review-border: #b87b40;
+
+  --status-exempt: #d6d1b1;
+  --status-exempt-surface: #2e2d22;
+  --status-exempt-border: #6f6b53;
+
+  --sidebar: #20221b;
+  --sidebar-foreground: #eef5db;
+  --sidebar-primary: #fe5f55;
+  --sidebar-primary-foreground: #1f1413;
+  --sidebar-accent: #2e3026;
+  --sidebar-accent-foreground: #eef5db;
+  --sidebar-border: #37392d;
+  --sidebar-ring: #fe5f55;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

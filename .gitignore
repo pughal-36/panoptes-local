@@ -1,0 +1,54 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Environment & secrets (never commit actual credentials)
+.env
+.env.*
+!.env.example
+!.env.local.example
+*.pem
+*.key
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+
+# Local runtime storage: OCR models, uploaded images, generated PDF reports, temp files
+backend/data/
+*.pth
+*.pt
+*.onnx
+
+# Database backups
+backups/
+*.sql
+*.dump
+
+# Node.js / Next.js
+node_modules/
+web/node_modules/
+web/.next/
+web/out/
+web/build/
+web/tsconfig.tsbuildinfo
+
+# Logs & runtime PIDs
+*.log
+.panoptes-pids.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
